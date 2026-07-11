@@ -1,6 +1,7 @@
 import express from "express";
 
 import { FakeConnector } from "./connectors/fake/fake.connector";
+import { MockMarketplaceConnector } from "./connectors/mock/mock.connector";
 import { InventoryRepository } from "./repositories/inventory.repository";
 import { InventoryService } from "./services/inventory.service";
 import { InventoryController } from "./controllers/inventory.controller";
@@ -16,7 +17,7 @@ app.get("/", (_, res) => {
   });
 });
 
-const connector = new FakeConnector();
+const connector = new  MockMarketplaceConnector();//FakeConnector();
 
 const repository = new InventoryRepository();
 

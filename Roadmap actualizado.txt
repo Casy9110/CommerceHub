@@ -1,0 +1,437 @@
+Roadmap actualizado
+      Sprint 0
+      Docker
+      PostgreSQL
+      Prisma
+Sprint 1
+      Conector Mercado Libre
+      Inventario
+      Histórico
+Sprint 2
+      API REST
+Sprint 3
+      AWS
+      Lambda
+      EventBridge
+      RDS
+      CloudWatch Logs
+Sprint 4
+      SQS
+      Worker
+Sprint 5
+      Backups
+      Retención
+      Secrets Manager
+      Alarmas
+
+Me gusta mucho cómo quedó evolucionando la idea. Creo que ahora el proyecto tiene un objetivo muy claro: construir un servicio de sincronización de inventarios en AWS, usando Mercado Libre como proveedor de datos, pero con una arquitectura que luego pueda migrarse a Amazon SP-API casi sin cambios.
+
+Yo lo dividiría en 10 sprints, donde cada uno agrega una capacidad nueva y al final tendrás un proyecto muy completo para un portafolio.
+
+Proyecto
+
+Inventory Sync Platform
+
+Stack
+
+Node.js
+TypeScript
+Express
+Prisma
+PostgreSQL
+Docker
+AWS Lambda
+EventBridge
+RDS PostgreSQL
+CloudWatch
+SQS (más adelante)
+Secrets Manager
+GitHub Actions
+Arquitectura final
+                 EventBridge
+                      │
+                      ▼
+             Lambda Scheduler
+                      │
+                      ▼
+          Marketplace Connector
+          (Mercado Libre)
+                      │
+                      ▼
+              Inventory Service
+                      │
+         ┌────────────┴────────────┐
+         ▼                         ▼
+ Inventory Repository        Snapshot Service
+         │                         │
+         └────────────┬────────────┘
+                      ▼
+               PostgreSQL (RDS)
+                      │
+                      ▼
+                 REST API
+                      │
+                      ▼
+             Clientes externos
+
+────────────────────────────────────
+
+Todos los servicios
+
+↓
+
+CloudWatch Logs
+
+↓
+
+CloudWatch Metrics
+
+↓
+
+CloudWatch Alarms
+Sprint 0 (✅ terminado)
+
+Objetivo
+
+Entorno de desarrollo.
+
+Entregables
+Docker
+PostgreSQL
+Prisma
+Redis (solo como práctica)
+Express
+TypeScript
+Sprint 1 – Diseño del dominio
+
+Objetivo
+
+Diseñar correctamente el modelo de datos antes de consumir cualquier API.
+
+Entregables
+
+Modelos Prisma
+
+Inventory
+InventorySnapshot
+
+Migraciones
+
+Repository Pattern
+
+Health Check
+
+GET /health
+
+No consumimos Mercado Libre todavía.
+
+Sprint 2 – Connector Mercado Libre
+
+Objetivo
+
+Construir el primer conector.
+
+Carpeta
+
+src/
+
+connectors/
+
+mercadolibre/
+
+Entregables
+
+MarketplaceConnector
+
+MercadoLibreConnector
+
+InventoryMapper
+
+Debe poder obtener
+
+Productos
+Precio
+Stock
+Imagen
+Link
+
+Todavía no guarda en BD.
+
+Solo obtiene información.
+
+Sprint 3 – Inventory Sync
+
+Objetivo
+
+Persistir inventario.
+
+Flujo
+
+Mercado Libre
+
+↓
+
+Connector
+
+↓
+
+InventoryService
+
+↓
+
+Repository
+
+↓
+
+Postgres
+
+Entregables
+
+POST /sync
+
+Sincronización manual.
+
+Crear snapshots.
+
+Actualizar inventario.
+
+Sprint 4 – REST API
+
+Objetivo
+
+Publicar la información.
+
+Endpoints
+
+GET /inventory
+
+GET /inventory/:id
+
+GET /inventory/search
+
+GET /history/:id
+
+Filtros
+
+vendedor
+precio
+stock
+
+Paginación.
+
+Sprint 5 – AWS MVP
+
+Aquí comienza AWS.
+
+Objetivo
+
+Mover el proyecto.
+
+Servicios
+
+RDS PostgreSQL
+Lambda
+EventBridge
+
+EventBridge
+
+↓
+
+Lambda
+
+↓
+
+POST /sync
+
+Ya no habrá cron local.
+
+Sprint 6 – Observabilidad
+
+Mi favorito.
+
+Servicios
+
+CloudWatch Logs
+
+CloudWatch Metrics
+
+CloudWatch Dashboard
+
+Registrar
+
+Inicio
+Fin
+Duración
+Productos procesados
+Errores
+
+Crear Dashboard.
+
+Sprint 7 – Operación
+
+Objetivo
+
+Automatizar mantenimiento.
+
+Lambda
+
+Cleanup Job
+
+Eliminar snapshots.
+
+Ejemplo
+
+90 días
+
+Exportar histórico.
+
+Postgres
+
+↓
+
+CSV o Parquet
+
+↓
+
+S3
+
+Después
+
+DELETE
+
+Practicar políticas de retención.
+
+Sprint 8 – Escalabilidad
+
+Aquí entra SQS.
+
+Arquitectura
+
+EventBridge
+
+↓
+
+Lambda
+
+↓
+
+SQS
+
+↓
+
+Worker
+
+↓
+
+Postgres
+
+Ahora cada lote de productos es procesado independientemente.
+
+Practicas
+
+Dead Letter Queue
+Reintentos
+Idempotencia
+Sprint 9 – Seguridad
+
+Servicios
+
+Secrets Manager
+
+IAM
+
+Configurar
+
+Secretos
+Roles
+Permisos mínimos
+
+Eliminar credenciales del código.
+
+Sprint 10 – DevOps
+
+GitHub Actions
+
+Pipeline
+
+Push
+
+↓
+
+Tests
+
+↓
+
+Build
+
+↓
+
+Deploy Lambda
+
+↓
+
+Deploy API
+Resultado final
+
+Al terminar tendrás experiencia práctica con:
+
+Backend
+Node.js
+Express
+TypeScript
+Prisma
+Repository Pattern
+Arquitectura por capas
+Diseño de APIs REST
+Manejo de errores
+Normalización de datos
+AWS
+Lambda
+EventBridge
+RDS PostgreSQL
+CloudWatch Logs
+CloudWatch Metrics
+CloudWatch Dashboard
+CloudWatch Alarms
+S3
+SQS
+IAM
+Secrets Manager
+DevOps
+Docker
+Docker Compose
+GitHub Actions
+Variables de entorno
+Despliegue automatizado
+Lo único que cambiaría respecto a este plan
+
+Haría una pequeña reorganización para acercarlo aún más a un proyecto profesional basado en arquitectura limpia:
+
+src/
+│
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── services/
+│
+├── application/
+│   ├── use-cases/
+│   └── dto/
+│
+├── infrastructure/
+│   ├── database/
+│   ├── prisma/
+│   ├── connectors/
+│   │   └── mercadolibre/
+│   ├── aws/
+│   └── logging/
+│
+├── interfaces/
+│   ├── http/
+│   ├── jobs/
+│   └── lambda/
+│
+└── config/
+
+Con esta organización, cuando lleguemos al Sprint 5, la migración de Express ejecutándose localmente a un handler de AWS Lambda será muy sencilla. Además, si más adelante decides reemplazar el conector de Mercado Libre por Amazon SP-API, solo cambiará el contenido de infrastructure/connectors; el dominio, los casos de uso y la API permanecerán prácticamente iguales. Esa separación es una de las mejores prácticas que puedes aprender en un proyecto de este tipo.
+

@@ -8,7 +8,7 @@ export function inventoryRoutes(
     const router = Router();
 
     router.post(
-        "/test2",
+        "/sync",
         controller.sync
     );
 
