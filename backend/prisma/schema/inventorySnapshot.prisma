@@ -1,0 +1,15 @@
+model InventorySnapshot {
+  id Int @id @default(autoincrement())
+
+  inventoryItemId Int
+
+  price Decimal
+
+  stock Int
+
+  capturedAt DateTime @default(now())
+
+  inventoryItem InventoryItem @relation(fields: [inventoryItemId], references: [id])
+
+  @@index([inventoryItemId, capturedAt])
+}

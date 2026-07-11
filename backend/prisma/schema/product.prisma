@@ -1,0 +1,21 @@
+model Product {
+  id Int @id @default(autoincrement())
+
+  externalId String @unique
+
+  title String
+
+  description String?
+
+  brand String?
+
+  category String?
+
+  imageUrl String?
+
+  inventoryItems InventoryItem[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}

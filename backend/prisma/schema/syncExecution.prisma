@@ -1,0 +1,17 @@
+model SyncExecution {
+  id Int @id @default(autoincrement())
+
+  marketplaceId Int
+
+  status String
+
+  totalItems Int @default(0)
+
+  errors Int @default(0)
+
+  startedAt DateTime
+
+  finishedAt DateTime?
+
+  marketplace Marketplace @relation(fields: [marketplaceId], references: [id])
+}

@@ -1,0 +1,11 @@
+model Marketplace {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  code String @unique
+
+  sellers        Seller[]
+  syncExecutions SyncExecution[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,19 @@
+model Seller {
+  id Int @id @default(autoincrement())
+
+  marketplaceId Int
+
+  externalId String
+
+  name String
+
+  marketplace Marketplace @relation(fields: [marketplaceId], references: [id])
+
+  inventoryItems InventoryItem[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([marketplaceId, externalId])
+}

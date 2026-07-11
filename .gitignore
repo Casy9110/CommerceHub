@@ -1,0 +1,30 @@
+# Node
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+backend/.env
+
+# Prisma
+backend/prisma/dev.db
+
+# Build
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Docker
+postgres_data/
+
+
+steps.md

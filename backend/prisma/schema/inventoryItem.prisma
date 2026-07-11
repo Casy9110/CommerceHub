@@ -1,0 +1,31 @@
+model InventoryItem {
+  id Int @id @default(autoincrement())
+
+  sellerId Int
+
+  productId Int
+
+  externalItemId String
+
+  sku String?
+
+  price Decimal
+
+  stock Int
+
+  url String?
+
+  seller Seller @relation(fields: [sellerId], references: [id])
+
+  product Product @relation(fields: [productId], references: [id])
+
+  snapshots InventorySnapshot[]
+
+  lastSync DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([sellerId, externalItemId])
+}
