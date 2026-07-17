@@ -7,8 +7,8 @@ logs
 npm-debug.log*
 
 # Environment
-.env
-backend/.env
+# .env
+# backend/.env
 
 # Prisma
 backend/prisma/dev.db
@@ -27,4 +27,4 @@ dist/
 postgres_data/
 
 
-steps.md
+# steps.md

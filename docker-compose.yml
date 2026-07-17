@@ -28,23 +28,25 @@ services:
   backend:
     build:
       context: ./backend
+      dockerfile: DockerfileDev
     container_name: commerce-hub-backend
     restart: always
-    command: npm run dev
+    env_file:
+      - ./backend/.env
     environment:
-      PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_HOST: redis
       REDIS_PORT: 6379
-      JWT_SECRET: ${JWT_SECRET}
       CHOKIDAR_USEPOLLING: true
 
     ports:
-      - "${PORT}:3000"
+      - "${PORT}:${PORT}"
 
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
     volumes:
       - ./backend:/app
