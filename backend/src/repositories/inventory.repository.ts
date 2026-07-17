@@ -1,9 +1,8 @@
-import { prisma } from "../database/prisma";
-import { InventoryProduct } from "../interfaces/inventory-product.interface";
+import { prisma } from "../database/prisma.js";
+import { InventoryProduct } from "../interfaces/inventory-product.interface.js";
 
 
 export class InventoryRepository {
-
 
     async save(product: InventoryProduct) {
 
@@ -159,8 +158,6 @@ export class InventoryRepository {
 
     }
 
-
-
     async saveMany(products: InventoryProduct[]) {
 
         const results = [];
@@ -176,8 +173,6 @@ export class InventoryRepository {
         return results;
 
     }
-
-
 
     async findByExternalId(
         sellerId:number,
@@ -197,6 +192,55 @@ export class InventoryRepository {
                 }
 
             }
+
+        });
+
+    }
+
+    async findAll(){
+
+        return prisma.inventoryItem.findMany({
+
+        include:{
+            product:true,
+            seller:true
+        }
+
+        });
+
+    }
+
+    async findBySeller(
+        sellerId:number
+        ){
+
+        return prisma.inventoryItem.findMany({
+
+        where:{
+        sellerId
+        },
+
+        include:{
+        product:true
+        }
+
+        });
+
+    }
+
+    async getHistory(
+        inventoryItemId:number
+        ){
+
+        return prisma.inventorySnapshot.findMany({
+
+        where:{
+        inventoryItemId
+        },
+
+        orderBy:{
+        capturedAt:"asc"
+        }
 
         });
 

@@ -1,0 +1,25 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: commerce-hub-backend
+
+    restart: always
+
+    env_file:
+      - ./backend/.env.production
+
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+
+    ports:
+      - "4000:4000"
+
+    depends_on:
+      - postgres
+      - redis

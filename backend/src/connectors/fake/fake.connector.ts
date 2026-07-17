@@ -1,4 +1,4 @@
-import { InventoryProduct } from "../../interfaces/inventory-product.interface";
+import { InventoryProduct } from "../../interfaces/inventory-product.interface.js";
 
 export class FakeConnector {
 

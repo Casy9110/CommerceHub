@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { InventoryController } from "../controllers/inventory.controller";
+import { InventoryController } from "../controllers/inventory.controller.js";
 
 export function inventoryRoutes(
     controller: InventoryController
@@ -7,10 +7,10 @@ export function inventoryRoutes(
 
     const router = Router();
 
-    router.post(
-        "/sync",
-        controller.sync
-    );
+    router.get("/", controller.getInventory);
+    router.post("/sync", controller.sync);
+    router.get("/seller/:id", controller.getSellerInventory);
+    router.get("/:id/history", controller.getHistory);
 
     return router;
 

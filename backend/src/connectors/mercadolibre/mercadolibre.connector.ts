@@ -1,7 +1,7 @@
 class MercadoLibreConnector {
 
-    async getInventory(): Promise<InventoryProduct[]> {
+    // async getInventory(): Promise<InventoryProduct[]> {
 
-    }
+    // }
 
 }

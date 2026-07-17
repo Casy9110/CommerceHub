@@ -1,6 +1,6 @@
 export const mockInventory = [
   {
-    externalItemId: "MLM2769808744",
+    externalItemId: "MLM2769808745",
     title: "Zapatera Closet De 9 Niveles Armable Color Gris",
     description: "Zapatera armable para hogar",
     price: 999.99,
@@ -14,7 +14,7 @@ export const mockInventory = [
     sellerName: "Demo Mercado Libre Seller"
   },
   {
-    externalItemId: "MLM123456789",
+    externalItemId: "MLM123456790",
     title: "Escritorio Minimalista",
     description: "Escritorio para oficina",
     price: 2499.99,
